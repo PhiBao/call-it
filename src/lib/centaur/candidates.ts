@@ -20,7 +20,7 @@ export type Candidate = {
   sourceUrl: string | null;
   direction: "long" | "short";
   perf: { d1: number | null; d7: number; d30: number | null };
-  trader: { name: string; handle: string | null; followers: number | null; w7: number | null; n7: number };
+  trader: { name: string; handle: string | null; profileUrl: string | null; followers: number | null; w7: number | null; n7: number };
   asset: { symbol: string; name: string; className: string; logoUrl: string | null };
 };
 
@@ -173,6 +173,7 @@ export async function fetchCandidatePool(date: string, opts: PoolOptions = {}): 
       trader: {
         name: identity.displayName ?? "Unknown",
         handle: identity.handle,
+        profileUrl: identity.profileUrl,
         followers: identity.audienceCount,
         w7: s7.winRatePercentage,
         n7: s7.positionsCount,
