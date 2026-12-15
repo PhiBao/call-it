@@ -62,7 +62,7 @@ export function RevealBody({
         </div>
       ) : null}
 
-      <div className="flex items-end justify-between gap-4 border-t hairline pt-3">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-t hairline pt-3">
         <div>
           <p className="micro text-ink-3">Your score</p>
           <p

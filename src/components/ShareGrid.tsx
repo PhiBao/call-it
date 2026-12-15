@@ -22,7 +22,11 @@ export function ShareGrid({ outcomes, text }: { outcomes: { profitable: boolean 
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <div className="flex gap-1 text-2xl" aria-label="Your calls">
+      <div
+        className="flex gap-1 text-2xl"
+        role="img"
+        aria-label={`${outcomes.filter((o) => o.profitable).length} of ${outcomes.length} calls profitable`}
+      >
         {outcomes.map((o, i) => (
           <span key={i} aria-hidden>
             {o.profitable ? "🟩" : "🟥"}

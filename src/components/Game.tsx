@@ -49,11 +49,17 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
     const loaded = loadPlayer();
     setPlayer(loaded);
     const existing = loaded.days[date];
+    if (replay) {
+      // A replay starts fresh and only persists if this date was never played.
+      setDay(emptyDay(date));
+      setIndex(0);
+      return;
+    }
     if (existing) {
       setDay(existing);
       setIndex(existing.done ? deck.cards.length : Object.keys(existing.outcomes).length);
     }
-  }, [date, deck.cards.length]);
+  }, [date, deck.cards.length, replay]);
 
   const card = deck.cards[index];
   const finished = index >= deck.cards.length;
@@ -75,9 +81,12 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
       };
       setDay(updated);
       setReveal(data);
-      const nextPlayer = upsertDay(player ?? loadPlayer(), updated, todayIso());
-      setPlayer(nextPlayer);
-      savePlayer(nextPlayer);
+      const base = player ?? loadPlayer();
+      if (!replay || !base.days[date]) {
+        const nextPlayer = upsertDay(base, updated, todayIso());
+        setPlayer(nextPlayer);
+        savePlayer(nextPlayer);
+      }
     } catch {
       setError("The tape is jammed. Try again.");
     } finally {
@@ -197,7 +206,12 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
       ) : null}
 
       <footer className="micro flex items-center justify-between text-ink-3">
-        <span>Data: Centaur</span>
+        <span>
+          Data: Centaur ·{" "}
+          <Link href="/about" className="underline decoration-rule-2 underline-offset-4 hover:text-ink">
+            About
+          </Link>
+        </span>
         <span>Not financial advice</span>
       </footer>
     </div>

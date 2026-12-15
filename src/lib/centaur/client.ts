@@ -32,11 +32,13 @@ async function request<T>(path: string, params?: QueryParams): Promise<T> {
 
   const send = async (): Promise<Response> => {
     requestCount += 1;
-    return fetch(url, {
-      headers: { "x-api-key": requireCentaurKey(), accept: "application/json" },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      cache: "no-store",
-    });
+    const headers = { "x-api-key": requireCentaurKey(), accept: "application/json" };
+    const signal = AbortSignal.timeout(TIMEOUT_MS);
+    // Production: let the Next data cache absorb repeat page loads for 10 minutes.
+    // Development: always fresh so local changes are visible immediately.
+    return process.env.NODE_ENV === "production"
+      ? fetch(url, { headers, signal, next: { revalidate: 600 } } as RequestInit)
+      : fetch(url, { headers, signal, cache: "no-store" });
   };
 
   let res = await send();

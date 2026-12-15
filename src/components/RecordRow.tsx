@@ -15,9 +15,9 @@ export function RecordRow({ record, assetSymbol }: { record: Reveal["record"]; a
   return (
     <dl className="grid grid-cols-3 divide-x divide-rule border-y hairline">
       {cells.map((cell) => (
-        <div key={cell.label} className="px-3 py-2 first:pl-0 last:pr-0">
+        <div key={cell.label} className="px-2 py-2 first:pl-0 last:pr-0 sm:px-3">
           <dt className="micro text-ink-3">{cell.label}</dt>
-          <dd className="numeric mt-0.5 text-lg text-ink">{cell.value}</dd>
+          <dd className="numeric mt-0.5 text-base text-ink sm:text-lg">{cell.value}</dd>
         </div>
       ))}
     </dl>

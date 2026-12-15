@@ -31,7 +31,7 @@ export default function ProfilePage() {
       <h1 className="mt-8 font-display text-3xl font-semibold tracking-tight">Your record</h1>
       <p className="mt-1 text-sm text-ink-2">Kept on this device. No account, no tracking.</p>
 
-      {!stats ? null : stats.daysPlayed === 0 ? (
+      {!stats ? null : stats.daysPlayed === 0 && stats.follow.total + stats.fade.total === 0 ? (
         <p className="mt-8 text-sm text-ink-3">
           Nothing on file yet. <Link href="/" className="underline underline-offset-4">Play today&apos;s cases</Link> to start a record.
         </p>

@@ -1,6 +1,6 @@
 export function CardSkeleton() {
   return (
-    <div className="border border-rule bg-card shadow-lift" aria-hidden>
+    <div className="border border-rule bg-card shadow-lift" role="status" aria-label="Loading case">
       <div className="flex items-center justify-between border-b hairline px-5 py-3 sm:px-7">
         <span className="h-2.5 w-24 bg-rule" />
         <span className="h-6 w-40 bg-rule/70" />
