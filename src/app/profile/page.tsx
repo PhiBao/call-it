@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Calibration } from "@/components/Calibration";
 import { Wordmark } from "@/components/Wordmark";
-import { profileStats } from "@/lib/game/profile";
+import { lifetimePoints, profileStats, rankFor } from "@/lib/game/profile";
 import { loadPlayer, type PlayerState } from "@/lib/game/state";
 
 function pct(part: number, all: number): string {
@@ -16,6 +16,8 @@ export default function ProfilePage() {
   useEffect(() => setPlayer(loadPlayer()), []);
 
   const stats = player ? profileStats(player) : null;
+  const life = player ? lifetimePoints(player) : 0;
+  const rank = rankFor(life);
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-[600px] px-4 pb-16 pt-6 sm:px-6">
@@ -37,6 +39,24 @@ export default function ProfilePage() {
         </p>
       ) : (
         <>
+          <div className="mt-6 border border-rule bg-card px-4 py-3">
+            <div className="flex items-baseline justify-between">
+              <p className="micro text-ink-3">Rank</p>
+              <p className="micro text-ink-3">{life} lifetime pts</p>
+            </div>
+            <p className="mt-0.5 font-display text-2xl font-semibold">{rank.current}</p>
+            {rank.next ? (
+              <>
+                <div className="mt-2 h-1.5 w-full bg-rule">
+                  <div className="h-full bg-ink" style={{ width: `${Math.round(rank.progress * 100)}%` }} />
+                </div>
+                <p className="micro mt-1 text-ink-3">
+                  {rank.toNext} pts to {rank.next}
+                </p>
+              </>
+            ) : null}
+          </div>
+
           <dl className="mt-6 grid grid-cols-4 divide-x divide-rule border-y hairline">
             {[
               { label: "Days", value: stats.daysPlayed },

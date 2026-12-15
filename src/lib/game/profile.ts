@@ -72,3 +72,38 @@ export function profileStats(player: PlayerState): ProfileStats {
   stats.history = stats.history.slice(0, 10);
   return stats;
 }
+
+
+export const RANKS = [
+  { name: "New on the Desk", min: 0 },
+  { name: "Tape Reader", min: 600 },
+  { name: "Desk Analyst", min: 1500 },
+  { name: "Market Reader", min: 3000 },
+  { name: "Sharp Eye", min: 6000 },
+  { name: "The House", min: 10000 },
+] as const;
+
+export function lifetimePoints(player: PlayerState): number {
+  return Object.values(player.days).reduce((sum, day) => (day.done ? sum + day.total : sum), 0);
+}
+
+export function rankFor(rawPoints: number): {
+  current: string;
+  next: string | null;
+  toNext: number;
+  progress: number;
+} {
+  const points = Math.max(0, rawPoints);
+  let index = 0;
+  for (let i = 0; i < RANKS.length; i++) if (points >= RANKS[i].min) index = i;
+  const current = RANKS[index];
+  const next = RANKS[index + 1];
+  if (!next) return { current: current.name, next: null, toNext: 0, progress: 1 };
+  const span = next.min - current.min;
+  return {
+    current: current.name,
+    next: next.name,
+    toNext: next.min - points,
+    progress: Math.min(1, Math.max(0, (points - current.min) / span)),
+  };
+}

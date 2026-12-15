@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { profileStats } from "../src/lib/game/profile";
+import { lifetimePoints, profileStats, rankFor } from "../src/lib/game/profile";
 import { emptyPlayer, type DayPlay } from "../src/lib/game/state";
 
 function day(date: string, entries: { id: string; choice: "follow" | "fade"; conf: 1 | 2 | 3; profitable: boolean; cls?: string }[], done = true): DayPlay {
@@ -67,5 +67,30 @@ describe("profileStats", () => {
     const stats = profileStats(emptyPlayer());
     expect(stats.calibration.every((b) => b.n === 0)).toBe(true);
     expect(stats.average).toBe(0);
+  });
+});
+
+describe("ranks", () => {
+  it("maps lifetime points to a tier with progress", () => {
+    expect(rankFor(0).current).toBe("New on the Desk");
+    expect(rankFor(599).current).toBe("New on the Desk");
+    expect(rankFor(600).current).toBe("Tape Reader");
+    expect(rankFor(1000)).toMatchObject({ current: "Tape Reader", next: "Desk Analyst", toNext: 500 });
+    expect(rankFor(1000).progress).toBeCloseTo(400 / 900);
+    expect(rankFor(12000)).toMatchObject({ current: "The House", next: null });
+    expect(rankFor(-50).current).toBe("New on the Desk");
+  });
+
+  it("counts only completed days", () => {
+    const player = {
+      ...emptyPlayer(),
+      days: {
+        "2026-12-14": day("2026-12-14", [{ id: "a", choice: "follow" as const, conf: 1 as const, profitable: true }]),
+        "2026-12-15": day("2026-12-15", [{ id: "b", choice: "follow" as const, conf: 1 as const, profitable: true }], false),
+      },
+    };
+    const done = Object.values(player.days).filter((d) => d.done);
+    expect(lifetimePoints(player)).toBe(done.reduce((s, d) => s + d.total, 0));
+    expect(lifetimePoints(player)).toBe(player.days["2026-12-14"].total);
   });
 });
