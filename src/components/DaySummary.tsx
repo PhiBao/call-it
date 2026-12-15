@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ShareGrid } from "@/components/ShareGrid";
 import type { Deck } from "@/lib/game/contracts";
 import { DAILY_MAX, scoreBand } from "@/lib/game/scoring";
+import { blindScores, comparisonLine } from "@/lib/game/summary";
 import { shareText } from "@/lib/game/share";
 import type { DayPlay } from "@/lib/game/state";
 
@@ -27,6 +28,7 @@ export function DaySummary({
     if (!outcome || !choice) return false;
     return (choice.choice === "follow" && outcome.profitable) || (choice.choice === "fade" && !outcome.profitable);
   }).length;
+  const blind = blindScores(outcomes);
   const text = shareText({
     date: deck.date,
     outcomes,
@@ -63,6 +65,22 @@ export function DaySummary({
           <dd className="numeric mt-0.5 text-lg">{streak} {streak === 1 ? "day" : "days"}</dd>
         </div>
       </dl>
+
+      <dl className="mt-6 flex flex-col gap-1 border-y hairline py-3 text-sm">
+        <div className="flex items-baseline justify-between">
+          <dt className="micro text-ink">You</dt>
+          <dd className="numeric text-ink">{day.total}</dd>
+        </div>
+        <div className="flex items-baseline justify-between">
+          <dt className="micro text-ink-3">Always follow</dt>
+          <dd className="numeric text-ink-2">{blind.follow}</dd>
+        </div>
+        <div className="flex items-baseline justify-between">
+          <dt className="micro text-ink-3">Always fade</dt>
+          <dd className="numeric text-ink-2">{blind.fade}</dd>
+        </div>
+      </dl>
+      <p className="mt-2 text-sm text-ink-2">{comparisonLine(day.total, blind.follow, blind.fade)}</p>
 
       <div className="mt-6 flex items-center justify-between">
         <Link href="/archive" className="text-sm text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink">
