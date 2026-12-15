@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+}
+
 @theme {
   --color-paper: #f2eddf;
   --color-card: #fbf7ea;
@@ -13,40 +20,15 @@
   --color-loss: #a02c1c;
   --color-paper-deep: #e7e0cc;
 
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
-
   --radius-card: 3px;
   --radius-control: 2px;
 
-  --shadow-card: 0 1px 0 rgba(25, 23, 18, 0.1), 0 14px 28px -18px rgba(25, 23, 18, 0.35);
+  --shadow-lift: 0 1px 0 rgba(25, 23, 18, 0.1), 0 14px 28px -18px rgba(25, 23, 18, 0.35);
   --shadow-press: inset 0 1px 2px rgba(25, 23, 18, 0.18);
 
   --animate-stamp: stamp 240ms ease-out both;
   --animate-advance: advance 180ms ease-out both;
 
-  @keyframes stamp {
-    0% {
-      transform: rotate(-3deg) scale(1.12);
-      opacity: 0;
-    }
-    100% {
-      transform: rotate(-3deg) scale(1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes advance {
-    0% {
-      transform: translateY(8px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
 }
 
 @layer base {
@@ -57,7 +39,7 @@
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-plex-sans), system-ui, sans-serif;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
@@ -97,7 +79,7 @@
 
 @layer components {
   .micro {
-    font-family: var(--font-mono);
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
     font-size: 0.6875rem;
     line-height: 1.2;
     letter-spacing: 0.12em;
@@ -106,7 +88,7 @@
   }
 
   .numeric {
-    font-family: var(--font-mono);
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
   }
 
@@ -114,3 +96,26 @@
     border-color: var(--color-rule);
   }
 }
+
+@keyframes stamp {
+  0% {
+    transform: rotate(-3deg) scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(-3deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes advance {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
