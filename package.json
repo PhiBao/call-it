@@ -9,7 +9,8 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "deck": "tsx scripts/deck.ts"
+    "deck": "tsx scripts/deck.ts",
+    "check": "pnpm typecheck && pnpm test && pnpm build"
   },
   "keywords": [],
   "author": "",
