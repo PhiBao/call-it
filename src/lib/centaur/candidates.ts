@@ -48,6 +48,15 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const SIGNAL_WORDS =
+  /\b(long|short|buy|sell|bid|ask|entry|target|stop|stop-?loss|tp\d?|sl|add|adding|added|trim|trimming|closed|closing|take profit|leverage|liq|liquidation|breakout|breakdown|support|resistance|range|dip|rally|setup|position|trade)\b/i;
+const PRICE_LIKE = /\$\s?\d|\d+(?:\.\d+)?\s?(?:k|m|x)\b|\d+(?:\.\d+)?%/i;
+
+/** A card is only worth playing when the post reads like a trade, not a musing. */
+export function hasSignal(text: string): boolean {
+  return SIGNAL_WORDS.test(text) || PRICE_LIKE.test(text);
+}
+
 /** A call card is only useful when the post actually talks about the asset. */
 export function mentionsAsset(text: string, symbol: string, name: string): boolean {
   const lower = text.toLowerCase();
@@ -175,6 +184,7 @@ export async function fetchCandidatePool(date: string, opts: PoolOptions = {}): 
     const identity = message.source.identity;
     if (!text || text.length < 40 || text.length > 800) continue;
     if (!mentionsAsset(text, asset.instruments?.find((i) => i.isMain)?.ticker ?? asset.symbol ?? "", asset.name)) continue;
+    if (!hasSignal(text)) continue;
 
     const s7 = traderStats.summary.timeBasedPerformances["7D"];
     if (!s7 || s7.positionsCount < minSample || s7.winRatePercentage == null) continue;
