@@ -4,6 +4,7 @@ import type { Choice, Confidence } from "@/lib/game/contracts";
 const choiceSchema = z.object({
   choice: z.enum(["follow", "fade"]),
   conf: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  assetClass: z.string().optional(),
 });
 
 const outcomeSchema = z.object({ profitable: z.boolean(), points: z.number() });
@@ -86,11 +87,20 @@ export function upsertDay(state: PlayerState, day: DayPlay, today: string): Play
 export function recordCard(
   day: DayPlay,
   card: { id: string },
-  entry: { choice: Choice; confidence: Confidence; profitable: boolean; points: number },
+  entry: {
+    choice: Choice;
+    confidence: Confidence;
+    profitable: boolean;
+    points: number;
+    assetClass?: string;
+  },
 ): DayPlay {
   return {
     ...day,
-    choices: { ...day.choices, [card.id]: { choice: entry.choice, conf: entry.confidence } },
+    choices: {
+      ...day.choices,
+      [card.id]: { choice: entry.choice, conf: entry.confidence, assetClass: entry.assetClass },
+    },
     outcomes: { ...day.outcomes, [card.id]: { profitable: entry.profitable, points: entry.points } },
     total: day.total + entry.points,
   };

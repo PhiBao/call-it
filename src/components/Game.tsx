@@ -70,7 +70,7 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
       const profitable = data.position.perf.d7 > 0;
       const points = pointsFor(probabilityFor(choice, confidence), profitable);
       const updated = {
-        ...recordCard(day, card, { choice, confidence, profitable, points }),
+        ...recordCard(day, card, { choice, confidence, profitable, points, assetClass: card.asset.className }),
         done: index + 1 >= deck.cards.length,
       };
       setDay(updated);
