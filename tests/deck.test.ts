@@ -10,13 +10,16 @@ function candidate(over: Partial<Candidate> & { eventId: number }): Candidate {
     assetId: 1000 + over.eventId,
     messageId: `msg-${over.eventId}`,
     postedAt: "2026-12-01T12:00:00.000Z",
+    openAt: "2026-12-01T12:00:00.000Z",
+    openPrice: 100,
+    quoteSymbol: "USD",
     platform: "X",
     postText:
       "This is a long enough market call to survive masking: adding here with a stop under the weekly range low and a target at the prior high.",
     sourceUrl: null,
     direction: "long",
     perf: { d1: 0.5, d7: 1.2, d30: -2 },
-    trader: { name: "Trader Number", handle: "tradernum", profileUrl: null, followers: 1000, w7: 55, n7: 100 },
+    trader: { name: "Trader Number", handle: "tradernum", profileUrl: null, avatarUrl: null, followers: 1000, w7: 55, n7: 100 },
     asset: { symbol: "AAA", name: "Asset A", className: "crypto", logoUrl: null },
     ...over,
   };

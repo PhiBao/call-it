@@ -21,10 +21,10 @@ export function normalizeAssetClass(raw: string): AssetClass {
   return CLASS_MAP[raw] ?? "other";
 }
 
-type MaskedCandidate = Candidate & { maskedText: string; className: AssetClass };
+export type SelectedCandidate = Candidate & { maskedText: string; className: AssetClass };
 
-function maskCandidates(pool: Candidate[]): MaskedCandidate[] {
-  const out: MaskedCandidate[] = [];
+function maskCandidates(pool: Candidate[]): SelectedCandidate[] {
+  const out: SelectedCandidate[] = [];
   for (const candidate of pool) {
     const maskedText = redactIdentity(candidate.postText, {
       handle: candidate.trader.handle,
@@ -37,7 +37,7 @@ function maskCandidates(pool: Candidate[]): MaskedCandidate[] {
   return out;
 }
 
-function seededOrder(items: MaskedCandidate[], date: string): MaskedCandidate[] {
+function seededOrder(items: SelectedCandidate[], date: string): SelectedCandidate[] {
   return [...items].sort((a, b) => {
     const ha = hashString(`${date}:${a.eventId}`);
     const hb = hashString(`${date}:${b.eventId}`);
@@ -45,18 +45,18 @@ function seededOrder(items: MaskedCandidate[], date: string): MaskedCandidate[] 
   });
 }
 
-function cardId(date: string, index: number, eventId: number): string {
+export function cardIdFor(date: string, index: number, eventId: number): string {
   return createHash("sha256").update(`${date}:${index}:${eventId}`).digest("hex").slice(0, 16);
 }
 
 /** Pure selection: deterministic for a date and a candidate pool. */
-export function buildDeckFromPool(date: string, pool: Candidate[]): Deck {
+export function selectCandidates(date: string, pool: Candidate[]): SelectedCandidate[] {
   const ordered = seededOrder(maskCandidates(pool), date);
-  const picked: MaskedCandidate[] = [];
+  const picked: SelectedCandidate[] = [];
   const traders = new Set<number>();
   const assets = new Set<number>();
 
-  const take = (candidate: MaskedCandidate | undefined) => {
+  const take = (candidate: SelectedCandidate | undefined) => {
     if (!candidate) return;
     if (traders.has(candidate.traderId) || assets.has(candidate.assetId)) return;
     traders.add(candidate.traderId);
@@ -79,8 +79,12 @@ export function buildDeckFromPool(date: string, pool: Candidate[]): Deck {
     take(candidate);
   }
 
-  const cards: DeckCard[] = picked.slice(0, CARDS_PER_DAY).map((candidate, index) => ({
-    id: cardId(date, index, candidate.eventId),
+  return picked.slice(0, CARDS_PER_DAY);
+}
+
+function toDeckCard(date: string, index: number, candidate: SelectedCandidate): DeckCard {
+  return {
+    id: cardIdFor(date, index, candidate.eventId),
     index,
     asset: {
       symbol: candidate.asset.symbol,
@@ -91,9 +95,12 @@ export function buildDeckFromPool(date: string, pool: Candidate[]): Deck {
     postText: candidate.maskedText,
     postedAt: candidate.postedAt,
     platform: candidate.platform,
-  }));
+  };
+}
 
-  return { date, cards };
+export function buildDeckFromPool(date: string, pool: Candidate[]): Deck {
+  const selected = selectCandidates(date, pool);
+  return { date, cards: selected.map((candidate, index) => toDeckCard(date, index, candidate)) };
 }
 
 /** Server-only: fetch live candidates and build the day's deck. */

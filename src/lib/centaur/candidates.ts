@@ -15,12 +15,23 @@ export type Candidate = {
   assetId: number;
   messageId: string;
   postedAt: string;
+  openAt: string;
+  openPrice: number | null;
+  quoteSymbol: string;
   platform: "X" | "TELEGRAM";
   postText: string;
   sourceUrl: string | null;
   direction: "long" | "short";
   perf: { d1: number | null; d7: number; d30: number | null };
-  trader: { name: string; handle: string | null; profileUrl: string | null; followers: number | null; w7: number | null; n7: number };
+  trader: {
+    name: string;
+    handle: string | null;
+    profileUrl: string | null;
+    avatarUrl: string | null;
+    followers: number | null;
+    w7: number | null;
+    n7: number;
+  };
   asset: { symbol: string; name: string; className: string; logoUrl: string | null };
 };
 
@@ -161,6 +172,9 @@ export async function fetchCandidatePool(date: string, opts: PoolOptions = {}): 
       assetId: event.assetId,
       messageId: message.id,
       postedAt: preview?.writtenAt ?? position.openAt,
+      openAt: position.openAt,
+      openPrice: position.openPrice,
+      quoteSymbol: position.quoteSymbol ?? "",
       platform: message.source.platform,
       postText: text,
       sourceUrl: preview?.url ?? null,
@@ -174,6 +188,7 @@ export async function fetchCandidatePool(date: string, opts: PoolOptions = {}): 
         name: identity.displayName ?? "Unknown",
         handle: identity.handle,
         profileUrl: identity.profileUrl,
+        avatarUrl: identity.avatarUrl,
         followers: identity.audienceCount,
         w7: s7.winRatePercentage,
         n7: s7.positionsCount,

@@ -32,7 +32,7 @@ describe("pointsFor", () => {
 
   it("stays within the documented bounds", () => {
     for (const p of [0, 0.1, 0.5, 0.9, 1]) {
-      for (const o of [0, 1]) {
+      for (const o of [0, 1] as const) {
         const pts = pointsFor(p, o);
         expect(pts).toBeGreaterThanOrEqual(-62);
         expect(pts).toBeLessThanOrEqual(98);
