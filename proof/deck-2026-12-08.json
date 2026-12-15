@@ -2,7 +2,7 @@
   "date": "2026-12-08",
   "cards": [
     {
-      "id": "10ad14a40568b945",
+      "id": "fe993104df6cae2e",
       "index": 0,
       "asset": {
         "symbol": "BTC",
@@ -10,26 +10,52 @@
         "className": "crypto",
         "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/1.png"
       },
-      "postText": "Last time I was this down on $BTC I literally touched grass the day of and went to a national forest\n\nBottom signal https://t.co/yQ8IyFWbmB",
-      "postedAt": "2026-11-30T21:03:54.000Z",
+      "postText": "Goodnight legends \n\nVery good day for us and the X subs \n\nCongrats to those who took the long and short on $BTC with me today .. Played out perfect both sides",
+      "postedAt": "2026-11-29T22:18:23.000Z",
       "platform": "X"
     },
     {
-      "id": "a01a022e239280a1",
+      "id": "6ca0d0b24cbde17b",
       "index": 1,
       "asset": {
-        "symbol": "ANT",
-        "name": "Anthropic",
+        "symbol": "GOOGL",
+        "name": "Alphabet (Google)",
         "className": "stocks",
-        "logoUrl": "https://centaur-asset-images-prod.s3.eu-west-1.amazonaws.com/anthropic.svg"
+        "logoUrl": "https://centaur-asset-images-prod.s3.eu-west-1.amazonaws.com/alphabet.svg"
       },
-      "postText": "$ANT - stops flat and go go go please https://t.co/C3x4H8yj23 https://t.co/0ZL57VWG36",
-      "postedAt": "2026-11-30T20:21:49.000Z",
+      "postText": "Mostly out don’t care if it goes higher. Did add some GOOGL and SNOW",
+      "postedAt": "2026-11-30T15:32:44.000Z",
       "platform": "X"
     },
     {
-      "id": "2ffa28d74938e1df",
+      "id": "46e6bb782fe29a7e",
       "index": 2,
+      "asset": {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "className": "crypto",
+        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/1027.png"
+      },
+      "postText": "Swing shorted ETH $1641\n\n~10% inval\n\nI’ve been LTF trading chop the last few days, but switching to high tf swing positions now. Think the market is about to resolve downwards.",
+      "postedAt": "2026-11-30T17:29:45.000Z",
+      "platform": "X"
+    },
+    {
+      "id": "f46d185ec3f0c0aa",
+      "index": 3,
+      "asset": {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "className": "crypto",
+        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/74.png"
+      },
+      "postText": "Start to buy some $DOGE spot here https://t.co/ikRS4FJcS4",
+      "postedAt": "2026-11-30T22:29:23.000Z",
+      "platform": "X"
+    },
+    {
+      "id": "cf4640644690cd04",
+      "index": 4,
       "asset": {
         "symbol": "INIT",
         "name": "Initia",
@@ -38,32 +64,6 @@
       },
       "postText": "#INIT $INIT LONG TRADE\n\nENTRY: 0.091\n\nTARGETS: 0.0965 - 0.1365\n\nSTOPLOSS: 0.08772",
       "postedAt": "2026-11-30T12:33:45.000Z",
-      "platform": "TELEGRAM"
-    },
-    {
-      "id": "5f5ebe411ea02878",
-      "index": 3,
-      "asset": {
-        "symbol": "HYPE",
-        "name": "Hyperliquid",
-        "className": "crypto",
-        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/32196.png"
-      },
-      "postText": "@ratnikz770693 little bit of HYPE (sold most some months ago)\nLIT\nUSDE\nCRIME",
-      "postedAt": "2026-11-30T20:48:34.000Z",
-      "platform": "X"
-    },
-    {
-      "id": "4a029c01ca28c1a5",
-      "index": 4,
-      "asset": {
-        "symbol": "ZEC",
-        "name": "Zcash",
-        "className": "crypto",
-        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/1437.png"
-      },
-      "postText": "Sometimes you simply stay quiet and just execute\n\n$BTC $ZEC",
-      "postedAt": "2026-11-30T22:50:26.000Z",
       "platform": "TELEGRAM"
     }
   ]

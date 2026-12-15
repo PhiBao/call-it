@@ -12,9 +12,10 @@ const outcomes = [
 describe("blindScores", () => {
   it("scores an all-follow and an all-fade strategy on the same cards", () => {
     const { follow, fade } = blindScores(outcomes);
-    // 3 profitable: follow 3x68 + 2x28 = 260; fade 3x28 + 2x68 = 220
-    expect(follow).toBe(260);
-    expect(fade).toBe(220);
+    // p=0.75: profitable 88, loss -12. 3 profitable, 2 not.
+    expect(follow).toBe(3 * 88 + 2 * -12); // 240
+    // p=0.25 mirrors it.
+    expect(fade).toBe(3 * -12 + 2 * 88); // 140
   });
 
   it("is zero for no cards", () => {

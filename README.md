@@ -8,7 +8,7 @@
 
 1. Open the live app. Five cases are waiting; no signup.
 2. Read the post, pick **Follow** or **Fade**, set your conviction, and press **Lock it in**.
-3. The file opens: who said it, their record, and what really happened. Play the five, then copy the share text.
+3. The file opens: who said it, their record, and what really happened. Play the five, then copy the share text or save the share image.
 
 ### Proof
 
@@ -42,7 +42,9 @@
 
 **Important interactions.**
 - Text-only calls, keyboard shortcuts (`F` follow, `D` fade, `1/2/3` conviction, `Enter` to lock), and a reveal that can be replayed from the archive.
-- The record is local: streak, calibration, follow vs fade accuracy, accuracy by market.
+- The record is local: streak, calibration, follow vs fade accuracy, accuracy by market, and a rank from lifetime points.
+- The summary compares you with two blind strategies (always follow, always fade) on the same five cases.
+- The share text carries a challenge link: a friend plays the same date and sees your score at the end. A downloadable share image is generated server-side for posts.
 
 **Differentiation.** It is not a simulator and not a directory of grades. It is a judgment trainer: masked calls, base-rate-aware scoring, and a personal calibration curve, all on real evaluated positions.
 
@@ -161,6 +163,7 @@ pnpm deck --date 2026-12-08  # generate a real deck from the CLI
 | Daily deck determinism | **Verified** | Two runs for the same date diff to nothing; unit test |
 | Identity hidden before commit | **Verified** | Deck payload has no identity fields; a test asserts it |
 | Scoring formula | **Implemented** | `src/lib/game/scoring.ts`, unit tests, explained on `/about` |
+| Share loop | **Implemented** | challenge link in the share text; `/api/share/:date/:score/:grid` renders the image card |
 | Live deployment | **Live** | https://call-it-sigma.vercel.app |
 | Onchain | **Not applicable** | No chain interaction |
 | Mocked or simulated | **None** | There are no fixtures in the product path. Archive scores are stored locally, by design. |
