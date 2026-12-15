@@ -44,6 +44,19 @@ export type PoolOptions = {
 const DAY_MS = 86_400_000;
 const ids = (n: number) => String(n);
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** A call card is only useful when the post actually talks about the asset. */
+export function mentionsAsset(text: string, symbol: string, name: string): boolean {
+  const lower = text.toLowerCase();
+  const sym = symbol.toLowerCase();
+  if (sym.length >= 2 && new RegExp(`(^|[^a-z0-9])${escapeRegExp(sym)}([^a-z0-9]|$)`).test(lower)) return true;
+  const firstWord = name.toLowerCase().split(/[^a-z0-9]+/)[0] ?? "";
+  return firstWord.length >= 4 && lower.includes(firstWord);
+}
+
 function isoDay(date: string, offsetDays: number): string {
   const t = Date.parse(`${date}T00:00:00.000Z`);
   return new Date(t + offsetDays * DAY_MS).toISOString().replace(".000Z", "Z");
@@ -161,6 +174,7 @@ export async function fetchCandidatePool(date: string, opts: PoolOptions = {}): 
     const text = preview?.text?.trim();
     const identity = message.source.identity;
     if (!text || text.length < 40 || text.length > 800) continue;
+    if (!mentionsAsset(text, asset.instruments?.find((i) => i.isMain)?.ticker ?? asset.symbol ?? "", asset.name)) continue;
 
     const s7 = traderStats.summary.timeBasedPerformances["7D"];
     if (!s7 || s7.positionsCount < minSample || s7.winRatePercentage == null) continue;

@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import { ShareGrid } from "@/components/ShareGrid";
+import type { Deck } from "@/lib/game/contracts";
+import { DAILY_MAX, scoreBand } from "@/lib/game/scoring";
+import { shareText } from "@/lib/game/share";
+import type { DayPlay } from "@/lib/game/state";
+
+export function DaySummary({
+  deck,
+  day,
+  streak,
+  url,
+}: {
+  deck: Deck;
+  day: DayPlay;
+  streak: number;
+  url: string;
+}) {
+  const outcomes = deck.cards
+    .map((card) => day.outcomes[card.id])
+    .filter((outcome): outcome is { profitable: boolean; points: number } => Boolean(outcome));
+  const correct = outcomes.filter((o) => o.points > 50).length;
+  const text = shareText({
+    date: deck.date,
+    outcomes,
+    total: day.total,
+    streak,
+    url,
+  });
+
+  return (
+    <section className="animate-advance border border-rule bg-card px-5 py-8 shadow-lift sm:px-7">
+      <p className="micro text-center text-ink-3">Day complete</p>
+      <p className="mt-2 text-center font-display text-6xl font-semibold tracking-tight">
+        {day.total}
+        <span className="numeric ml-1 align-middle text-sm font-normal text-ink-3">/ {DAILY_MAX}</span>
+      </p>
+      <p className="mt-1 text-center font-display text-xl italic text-ink-2">{scoreBand(day.total)}</p>
+
+      <div className="mt-6">
+        <ShareGrid outcomes={outcomes} text={text} />
+      </div>
+
+      <dl className="mt-6 grid grid-cols-2 divide-x divide-rule border-y hairline">
+        <div className="py-2 pr-3">
+          <dt className="micro text-ink-3">Calls read right</dt>
+          <dd className="numeric mt-0.5 text-lg">
+            {correct}/{outcomes.length}
+          </dd>
+        </div>
+        <div className="py-2 pl-3">
+          <dt className="micro text-ink-3">Streak</dt>
+          <dd className="numeric mt-0.5 text-lg">{streak} days</dd>
+        </div>
+      </dl>
+
+      <div className="mt-6 flex items-center justify-between">
+        <Link href="/archive" className="text-sm text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink">
+          Archive
+        </Link>
+        <Link href="/profile" className="text-sm text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink">
+          Your record
+        </Link>
+      </div>
+      <p className="micro mt-5 text-center text-ink-3">Come back tomorrow for five new cases.</p>
+    </section>
+  );
+}
