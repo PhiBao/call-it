@@ -22,8 +22,11 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CALL IT",
-  description: "Read the call. Make yours.",
+  metadataBase: new URL("https://call-it-sigma.vercel.app"),
+  title: { default: "CALL IT", template: "%s" },
+  description: "Read the call. Make yours. A daily game of real trader calls with the name hidden.",
+  openGraph: { siteName: "CALL IT", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

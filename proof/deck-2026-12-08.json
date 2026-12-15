@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "cards": [
+    {
+      "id": "10ad14a40568b945",
+      "index": 0,
+      "asset": {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "className": "crypto",
+        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/1.png"
+      },
+      "postText": "Last time I was this down on $BTC I literally touched grass the day of and went to a national forest\n\nBottom signal https://t.co/yQ8IyFWbmB",
+      "postedAt": "2026-11-30T21:03:54.000Z",
+      "platform": "X"
+    },
+    {
+      "id": "a01a022e239280a1",
+      "index": 1,
+      "asset": {
+        "symbol": "ANT",
+        "name": "Anthropic",
+        "className": "stocks",
+        "logoUrl": "https://centaur-asset-images-prod.s3.eu-west-1.amazonaws.com/anthropic.svg"
+      },
+      "postText": "$ANT - stops flat and go go go please https://t.co/C3x4H8yj23 https://t.co/0ZL57VWG36",
+      "postedAt": "2026-11-30T20:21:49.000Z",
+      "platform": "X"
+    },
+    {
+      "id": "2ffa28d74938e1df",
+      "index": 2,
+      "asset": {
+        "symbol": "INIT",
+        "name": "Initia",
+        "className": "crypto",
+        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/33120.png"
+      },
+      "postText": "#INIT $INIT LONG TRADE\n\nENTRY: 0.091\n\nTARGETS: 0.0965 - 0.1365\n\nSTOPLOSS: 0.08772",
+      "postedAt": "2026-11-30T12:33:45.000Z",
+      "platform": "TELEGRAM"
+    },
+    {
+      "id": "5f5ebe411ea02878",
+      "index": 3,
+      "asset": {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "className": "crypto",
+        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/32196.png"
+      },
+      "postText": "@ratnikz770693 little bit of HYPE (sold most some months ago)\nLIT\nUSDE\nCRIME",
+      "postedAt": "2026-11-30T20:48:34.000Z",
+      "platform": "X"
+    },
+    {
+      "id": "4a029c01ca28c1a5",
+      "index": 4,
+      "asset": {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "className": "crypto",
+        "logoUrl": "https://s2.coinmarketcap.com/static/img/coins/128x128/1437.png"
+      },
+      "postText": "Sometimes you simply stay quiet and just execute\n\n$BTC $ZEC",
+      "postedAt": "2026-11-30T22:50:26.000Z",
+      "platform": "TELEGRAM"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Proof run - generated from the live Centaur API, not fixtures
+# command: pnpm deck --date 2026-12-08 --out proof/deck-2026-12-08.json --reveal-out proof/reveal-2026-12-08-1.json
+# at: 2026-12-15T20:05:04Z
+[WARN] Unsupported engine: wanted: {"node":"24.x"} (current: {"node":"v22.14.0","pnpm":"11.29.1"})
+CALL IT deck · 2026-12-08
+cards: 5 · Centaur requests: 19 · 4279ms · written: proof/deck-2026-12-08.json
+1. BTC (crypto) · X · masked text 139 chars
+2. ANT (stocks) · X · masked text 85 chars
+3. INIT (crypto) · TELEGRAM · masked text 81 chars
+4. HYPE (crypto) · X · masked text 76 chars
+5. ZEC (crypto) · TELEGRAM · masked text 59 chars
+reveal: proof/reveal-2026-12-08-1.json · Tommy · 7D -18.57%

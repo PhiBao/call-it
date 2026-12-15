@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="'IBM Plex Mono', ui-monospace, monospace">
+  <rect width="1200" height="620" fill="#F2EDDF"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#191712"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#191712">How a case is made</text>
+  <text x="48" y="90" font-size="12" letter-spacing="2" fill="#8A8270">CALL IT · DATA FLOW · ONE CARD, FROM PUBLIC POST TO SCORE</text>
+  <line x1="48" y1="108" x2="1152" y2="108" stroke="#C4BAA0" stroke-width="1"/>
+
+  <!-- Panel 1: Centaur API -->
+  <text x="48" y="140" font-size="12" letter-spacing="2" fill="#B3361F">01 · CENTAUR API</text>
+  <line x1="48" y1="152" x2="360" y2="152" stroke="#D9D1BC"/>
+  <g font-size="12.5" fill="#191712">
+    <rect x="48" y="168" width="312" height="46" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="62" y="188" font-weight="500">/v2/events</text>
+    <text x="62" y="204" fill="#5D5646" font-size="11">the open call · trader · position</text>
+
+    <rect x="48" y="224" width="312" height="46" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="62" y="244" font-weight="500">/v2/positions</text>
+    <text x="62" y="260" fill="#5D5646" font-size="11">fixed-window returns 1D · 7D · 30D</text>
+
+    <rect x="48" y="280" width="312" height="46" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="62" y="300" font-weight="500">/v2/messages</text>
+    <text x="62" y="316" fill="#5D5646" font-size="11">the source post, as written</text>
+
+    <rect x="48" y="336" width="312" height="46" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="62" y="356" font-weight="500">/v2/traders/stats</text>
+    <text x="62" y="372" fill="#5D5646" font-size="11">win rate, sample, by asset</text>
+
+    <rect x="48" y="392" width="312" height="46" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="62" y="412" font-weight="500">/v2/assets</text>
+    <text x="62" y="428" fill="#5D5646" font-size="11">symbol · name · class</text>
+  </g>
+  <text x="48" y="470" font-size="11" fill="#8A8270">server only · x-api-key never reaches the browser</text>
+
+  <line x1="376" y1="300" x2="420" y2="300" stroke="#191712" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Panel 2: server -->
+  <text x="436" y="140" font-size="12" letter-spacing="2" fill="#B3361F">02 · SERVER · NEXT.JS ON VERCEL</text>
+  <line x1="436" y1="152" x2="764" y2="152" stroke="#D9D1BC"/>
+  <g font-size="12.5">
+    <rect x="436" y="168" width="328" height="80" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="450" y="190" font-weight="500" fill="#191712">1 · JOIN</text>
+    <text x="450" y="208" fill="#5D5646" font-size="11">position · message · trader stats · asset</text>
+    <text x="450" y="226" fill="#5D5646" font-size="11">by id, in batches</text>
+
+    <rect x="436" y="260" width="328" height="96" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="450" y="282" font-weight="500" fill="#191712">2 · FILTER</text>
+    <text x="450" y="300" fill="#5D5646" font-size="11">7D evaluation ready · text 40-800 chars</text>
+    <text x="450" y="316" fill="#5D5646" font-size="11">trader sample &gt;= 20 · asset named in post</text>
+    <text x="450" y="332" fill="#5D5646" font-size="11">any required field missing: drop</text>
+
+    <rect x="436" y="368" width="328" height="80" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="450" y="390" font-weight="500" fill="#191712">3 · SELECT + MASK</text>
+    <text x="450" y="408" fill="#5D5646" font-size="11">seeded by date · one per trader</text>
+    <text x="450" y="424" fill="#5D5646" font-size="11">strip name, handle, links · drop on leak</text>
+
+    <rect x="436" y="460" width="160" height="52" fill="#191712"/>
+    <text x="516" y="482" fill="#F2EDDF" font-size="12" text-anchor="middle">MASKED DECK</text>
+    <text x="516" y="498" fill="#B7AF9C" font-size="10" text-anchor="middle">GET /api/deck/:date</text>
+
+    <rect x="604" y="460" width="160" height="52" fill="#FBF7EA" stroke="#B3361F"/>
+    <text x="684" y="482" fill="#B3361F" font-size="12" text-anchor="middle">REVEAL</text>
+    <text x="684" y="498" fill="#8A8270" font-size="10" text-anchor="middle">GET /api/reveal/:date/:id</text>
+  </g>
+
+  <line x1="780" y1="486" x2="820" y2="486" stroke="#191712" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Panel 3: browser -->
+  <text x="836" y="140" font-size="12" letter-spacing="2" fill="#B3361F">03 · BROWSER</text>
+  <line x1="836" y1="152" x2="1152" y2="152" stroke="#D9D1BC"/>
+  <g font-size="12.5">
+    <rect x="836" y="168" width="316" height="96" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="850" y="190" font-weight="500" fill="#191712">THE CASE</text>
+    <rect x="850" y="204" width="120" height="10" fill="#191712"/>
+    <rect x="978" y="204" width="60" height="10" fill="#191712"/>
+    <text x="850" y="236" fill="#5D5646" font-size="11">a real post, the asset, the platform</text>
+    <text x="850" y="252" fill="#5D5646" font-size="11">no name · no handle · no direction</text>
+
+    <rect x="836" y="280" width="316" height="70" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="850" y="302" font-weight="500" fill="#191712">YOUR CALL</text>
+    <text x="850" y="320" fill="#5D5646" font-size="11">follow or fade · low / med / high</text>
+    <text x="850" y="336" fill="#5D5646" font-size="11">p = 0.60 · 0.75 · 0.90 (and mirrors)</text>
+
+    <rect x="836" y="366" width="316" height="112" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="850" y="388" font-weight="500" fill="#191712">THE REVEAL</text>
+    <text x="850" y="406" fill="#5D5646" font-size="11">who said it · their 7D record on this asset</text>
+    <text x="850" y="422" fill="#5D5646" font-size="11">1D / 7D / 30D outcome · position history</text>
+    <text x="850" y="438" fill="#5D5646" font-size="11">points = round(100 x (1 - 2 x (p - o)^2))</text>
+    <text x="850" y="462" fill="#8A8270" font-size="10">stored on this device only</text>
+
+    <rect x="836" y="494" width="316" height="46" fill="#FBF7EA" stroke="#D9D1BC"/>
+    <text x="850" y="514" font-weight="500" fill="#191712">SHARE GRID</text>
+    <text x="850" y="530" fill="#5D5646" font-size="11">the daily emoji card · streak</text>
+  </g>
+
+  <!-- feedback arrow: call -> reveal -->
+  <path d="M 836 315 L 800 315 L 800 470 L 768 470" fill="none" stroke="#B3361F" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="806" y="458" font-size="10" fill="#B3361F" transform="rotate(-90 806 458)">after you commit</text>
+</svg>
