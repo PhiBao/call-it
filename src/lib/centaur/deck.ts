@@ -8,6 +8,18 @@ import { hashString } from "@/lib/prng";
 const CARDS_PER_DAY = 5;
 const ROTATION: AssetClass[] = ["commodities", "indices", "fx"];
 
+/** Recognizable tickers. When one is in the pool, the day should feel familiar. */
+const HEADLINE_ASSETS = new Set([
+  "BTC", "ETH", "SOL", "XRP", "DOGE",
+  "NVDA", "TSLA", "AAPL", "MSFT", "META", "GOOGL", "AMZN",
+  "GOLD", "SILVER", "WTI", "OIL",
+  "SPX", "SP500", "NDX", "EURUSD", "USDJPY", "GBPUSD",
+]);
+
+function isHeadline(candidate: SelectedCandidate): boolean {
+  return HEADLINE_ASSETS.has(candidate.asset.symbol.toUpperCase());
+}
+
 const CLASS_MAP: Record<string, AssetClass> = {
   crypto: "crypto",
   stocks: "stocks",
@@ -64,16 +76,22 @@ export function selectCandidates(date: string, pool: Candidate[]): SelectedCandi
     picked.push(candidate);
   };
 
-  const firstOfClass = (className: AssetClass) =>
-    ordered.find(
+  const firstOfClass = (className: AssetClass) => {
+    const inClass = ordered.filter(
       (c) => c.className === className && !traders.has(c.traderId) && !assets.has(c.assetId),
     );
+    return inClass.find(isHeadline) ?? inClass[0];
+  };
 
   take(firstOfClass("crypto"));
   take(firstOfClass("stocks"));
   const dayOfMonth = Number(date.slice(8, 10));
   take(firstOfClass(ROTATION[dayOfMonth % ROTATION.length]));
 
+  for (const candidate of ordered.filter(isHeadline)) {
+    if (picked.length >= CARDS_PER_DAY) break;
+    take(candidate);
+  }
   for (const candidate of ordered) {
     if (picked.length >= CARDS_PER_DAY) break;
     take(candidate);

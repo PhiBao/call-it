@@ -71,6 +71,15 @@ describe("buildDeckFromPool", () => {
     expect(deck.cards).toHaveLength(0);
   });
 
+  it("prefers recognizable assets when they exist", () => {
+    const pool = [
+      candidate({ eventId: 31, asset: { symbol: "ZZZ", name: "Zeta Coin", className: "crypto", logoUrl: null } }),
+      candidate({ eventId: 32, asset: { symbol: "BTC", name: "Bitcoin", className: "crypto", logoUrl: null } }),
+    ];
+    const deck = buildDeckFromPool("2026-12-15", pool);
+    expect(deck.cards[0].asset.symbol).toBe("BTC");
+  });
+
   it("returns a short deck instead of throwing when the pool is small", () => {
     const deck = buildDeckFromPool("2026-12-15", [pool[0]]);
     expect(deck.cards).toHaveLength(1);
