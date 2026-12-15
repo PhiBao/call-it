@@ -2,8 +2,16 @@ import { NextResponse } from "next/server";
 import { buildDeck } from "@/lib/centaur/deck";
 import { CentaurApiError } from "@/lib/centaur/client";
 import { dateSchema, isPlayableDate } from "@/lib/validation";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 
-export async function GET(_request: Request, { params }: { params: Promise<{ date: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ date: string }> }) {
+  const limit = rateLimit(clientKey(request));
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: { code: "RATE_LIMITED", message: "Slow down a moment." } },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(limit.retryAfterMs / 1000)) } },
+    );
+  }
   const { date } = await params;
   if (!dateSchema.safeParse(date).success || !isPlayableDate(date)) {
     return NextResponse.json(

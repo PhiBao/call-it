@@ -2,11 +2,19 @@ import { NextResponse } from "next/server";
 import { CentaurApiError } from "@/lib/centaur/client";
 import { buildReveal } from "@/lib/centaur/reveal";
 import { cardIdSchema, dateSchema, isPlayableDate } from "@/lib/validation";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ date: string; cardId: string }> },
 ) {
+  const limit = rateLimit(clientKey(request));
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: { code: "RATE_LIMITED", message: "Slow down a moment." } },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(limit.retryAfterMs / 1000)) } },
+    );
+  }
   const { date, cardId } = await params;
   if (!dateSchema.safeParse(date).success || !isPlayableDate(date)) {
     return NextResponse.json(
