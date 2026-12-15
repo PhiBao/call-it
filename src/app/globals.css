@@ -1,1 +1,116 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #f2eddf;
+  --color-card: #fbf7ea;
+  --color-ink: #191712;
+  --color-ink-2: #5d5646;
+  --color-ink-3: #8a8270;
+  --color-rule: #d9d1bc;
+  --color-rule-2: #c4baa0;
+  --color-stamp: #b3361f;
+  --color-profit: #1f6b45;
+  --color-loss: #a02c1c;
+  --color-paper-deep: #e7e0cc;
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-card: 3px;
+  --radius-control: 2px;
+
+  --shadow-card: 0 1px 0 rgba(25, 23, 18, 0.1), 0 14px 28px -18px rgba(25, 23, 18, 0.35);
+  --shadow-press: inset 0 1px 2px rgba(25, 23, 18, 0.18);
+
+  --animate-stamp: stamp 240ms ease-out both;
+  --animate-advance: advance 180ms ease-out both;
+
+  @keyframes stamp {
+    0% {
+      transform: rotate(-3deg) scale(1.12);
+      opacity: 0;
+    }
+    100% {
+      transform: rotate(-3deg) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes advance {
+    0% {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* paper grain, decorative only */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-stamp);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .micro {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .numeric {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hairline {
+    border-color: var(--color-rule);
+  }
+}
