@@ -54,6 +54,15 @@ export function DaySummary({
 
       <div className="mt-6">
         <ShareGrid outcomes={outcomes} text={text} />
+        <div className="mt-2 text-center">
+          <a
+            href={`/api/share/${deck.date}/${day.total}/${outcomes.map((o) => (o.profitable ? "1" : "0")).join("")}`}
+            download={`call-it-${deck.date}.png`}
+            className="micro text-ink-3 underline decoration-rule-2 underline-offset-4 hover:text-ink"
+          >
+            Save share image
+          </a>
+        </div>
       </div>
 
       <dl className="mt-6 grid grid-cols-2 divide-x divide-rule border-y hairline">
