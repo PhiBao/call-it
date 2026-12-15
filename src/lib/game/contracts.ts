@@ -41,6 +41,7 @@ export type Reveal = {
     lifecycle: { type: string; at: string; price: number | null }[];
   };
   source: { url: string | null; platform: string };
+  arguments: { id: number; side: string; title: string; backers: number; status: string }[];
 };
 
 export type Choice = "follow" | "fade";

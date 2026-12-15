@@ -98,6 +98,21 @@ export type TraderStats = {
   };
 };
 
+export type ThesisRow = {
+  id: number;
+  assetId: number;
+  kind: string;
+  side: "long" | "short" | "both";
+  title: string;
+  statement: string;
+  status: string;
+  importance: number;
+  backerCount: number;
+  horizon: string | null;
+  category: string | null;
+  end: { at: string; reason: string } | null;
+};
+
 export type Asset = {
   id: number;
   symbol: string | null;

@@ -55,6 +55,23 @@ export function RevealBody({
         </span>
       </div>
 
+      {reveal.arguments.length > 0 ? (
+        <div>
+          <p className="micro mb-1.5 text-ink-3">The argument now · {assetSymbol}</p>
+          <ul className="flex flex-col gap-1.5">
+            {reveal.arguments.map((argument) => (
+              <li key={argument.id} className="flex items-baseline gap-2 text-sm">
+                <span className={`micro shrink-0 ${argument.side === "short" ? "text-loss" : "text-profit"}`}>
+                  {argument.side}
+                </span>
+                <span className="text-ink-2">{argument.title}</span>
+                <span className="micro ml-auto shrink-0 text-ink-3">{argument.backers} back</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       {reveal.position.lifecycle.length > 0 ? (
         <div>
           <p className="micro mb-1.5 text-ink-3">Position history</p>

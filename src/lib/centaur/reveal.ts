@@ -1,8 +1,18 @@
 import { centaur, CentaurApiError } from "@/lib/centaur/client";
 import { fetchCandidatePool, type Candidate } from "@/lib/centaur/candidates";
 import { cardIdFor, selectCandidates } from "@/lib/centaur/deck";
-import type { Paginated, TradeEvent, TraderStats } from "@/lib/centaur/types";
+import type { Paginated, ThesisRow, TradeEvent, TraderStats } from "@/lib/centaur/types";
 import type { Reveal } from "@/lib/game/contracts";
+
+export function toArgument(thesis: ThesisRow): Reveal["arguments"][number] {
+  return {
+    id: thesis.id,
+    side: thesis.side,
+    title: thesis.title,
+    backers: thesis.backerCount,
+    status: thesis.status,
+  };
+}
 
 async function safely<T>(job: Promise<T>, fallback: T): Promise<T> {
   try {
@@ -24,7 +34,7 @@ export async function buildReveal(date: string, cardId: string, pool?: Candidate
   if (index < 0) return null;
   const card = selected[index];
 
-  const [overall, onAsset, events] = await Promise.all([
+  const [overall, onAsset, events, argumentsRead] = await Promise.all([
     safely(
       centaur.get<Paginated<TraderStats>>("/v2/traders/stats", { traderIds: String(card.traderId) }),
       { results: [], meta: { hasMore: false, nextCursor: null } },
@@ -43,6 +53,7 @@ export async function buildReveal(date: string, cardId: string, pool?: Candidate
       }),
       { results: [], meta: { hasMore: false, nextCursor: null } },
     ),
+    safely(centaur.get<{ theses: ThesisRow[] }>(`/v2/assets/${card.assetId}/theses`, { limit: 3 }), { theses: [] }),
   ]);
 
   const stats7 = overall.results[0]?.summary.timeBasedPerformances["7D"] ?? null;
@@ -80,5 +91,6 @@ export async function buildReveal(date: string, cardId: string, pool?: Candidate
       lifecycle,
     },
     source: { url: card.sourceUrl, platform: card.platform },
+    arguments: argumentsRead.theses.slice(0, 3).map(toArgument),
   };
 }
