@@ -39,11 +39,13 @@ export function Game({
   date,
   replay = false,
   asOf,
+  challengeScore,
 }: {
   deck: Deck;
   date: string;
   replay?: boolean;
   asOf?: string;
+  challengeScore?: number;
 }) {
   const [player, setPlayer] = useState<PlayerState | null>(null);
   const [day, setDay] = useState<DayPlay>(() => emptyDay(date));
@@ -180,7 +182,7 @@ export function Game({
       {!finished && !reveal ? <Onboarding /> : null}
 
       {finished ? (
-        <DaySummary deck={deck} day={day} streak={player?.streak ?? 0} url={origin} />
+        <DaySummary deck={deck} day={day} streak={player?.streak ?? 0} url={origin} challengeScore={challengeScore} />
       ) : card ? (
         <Card
           card={card}

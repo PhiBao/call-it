@@ -13,11 +13,13 @@ export function DaySummary({
   day,
   streak,
   url,
+  challengeScore,
 }: {
   deck: Deck;
   day: DayPlay;
   streak: number;
   url: string;
+  challengeScore?: number;
 }) {
   const outcomes = deck.cards
     .map((card) => day.outcomes[card.id])
@@ -29,12 +31,13 @@ export function DaySummary({
     return (choice.choice === "follow" && outcome.profitable) || (choice.choice === "fade" && !outcome.profitable);
   }).length;
   const blind = blindScores(outcomes);
+  const challengeUrl = `${url}/play/${deck.date}?s=${day.total}`;
   const text = shareText({
     date: deck.date,
     outcomes,
     total: day.total,
     streak,
-    url,
+    url: challengeUrl,
   });
 
   return (
@@ -81,6 +84,15 @@ export function DaySummary({
         </div>
       </dl>
       <p className="mt-2 text-sm text-ink-2">{comparisonLine(day.total, blind.follow, blind.fade)}</p>
+      {challengeScore != null ? (
+        <p className="mt-2 border-l-2 border-stamp pl-3 text-sm text-ink">
+          {day.total > challengeScore
+            ? `You beat a friend's ${challengeScore}.`
+            : day.total === challengeScore
+              ? `You matched a friend's ${challengeScore}.`
+              : `A friend scored ${challengeScore}. You: ${day.total}.`}
+        </p>
+      ) : null}
 
       <div className="mt-6 flex items-center justify-between">
         <Link href="/archive" className="text-sm text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink">

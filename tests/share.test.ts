@@ -8,9 +8,9 @@ describe("shareText", () => {
       outcomes: [{ profitable: true }, { profitable: false }, { profitable: true }, { profitable: true }, { profitable: false }],
       total: 342,
       streak: 4,
-      url: "https://call-it-sigma.vercel.app",
+      url: "https://call-it-sigma.vercel.app/play/2026-12-15?s=342",
     });
-    expect(text).toBe("CALL IT · Dec 15\n🟩🟥🟩🟩🟥 · 342 pts\nStreak 4\nhttps://call-it-sigma.vercel.app");
+    expect(text).toBe("CALL IT · Dec 15\n🟩🟥🟩🟩🟥 · 342 pts\nStreak 4\nhttps://call-it-sigma.vercel.app/play/2026-12-15?s=342");
   });
 
   it("handles a single card", () => {
