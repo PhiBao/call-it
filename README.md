@@ -45,6 +45,7 @@
 - The record is local: streak, calibration, follow vs fade accuracy, accuracy by market, and a rank from lifetime points.
 - The summary compares you with two blind strategies (always follow, always fade) on the same five cases.
 - The share text carries a challenge link: a friend plays the same date and sees your score at the end. A downloadable share image is generated server-side for posts.
+- After the reveal: how the room split on that call. On the summary: how you placed against every player that day (percentile and median). All anonymous aggregates.
 
 **Differentiation.** It is not a simulator and not a directory of grades. It is a judgment trainer: masked calls, base-rate-aware scoring, and a personal calibration curve, all on real evaluated positions.
 
@@ -135,6 +136,8 @@ pnpm deck --date 2026-12-08  # generate a real deck from the CLI
 |---|---|---|
 | `CENTAUR_API_KEY` | yes | Server-side Centaur credential. Never exposed to the browser. |
 | `CENTAUR_BASE_URL` | no | Override the API base URL (defaults to `https://api.centaur.io`). |
+| `SUPABASE_URL` | no | Supabase project URL for the anonymous social aggregates. The game works without it. |
+| `SUPABASE_SERVICE_ROLE_KEY` | no | Server-only Supabase key. Never exposed to the browser. |
 
 **Deploy:** `vercel --prod` (the project has `CENTAUR_API_KEY` set for Production).
 
@@ -164,6 +167,7 @@ pnpm deck --date 2026-12-08  # generate a real deck from the CLI
 | Identity hidden before commit | **Verified** | Deck payload has no identity fields; a test asserts it |
 | Scoring formula | **Implemented** | `src/lib/game/scoring.ts`, unit tests, explained on `/about` |
 | Share loop | **Implemented** | challenge link in the share text; `/api/share/:date/:score/:grid` renders the image card |
+| Room aggregate / daily stats | **Real, live** | Supabase Postgres (anonymous counts only) through `/api/social/*`; verified in production |
 | Live deployment | **Live** | https://call-it-sigma.vercel.app |
 | Onchain | **Not applicable** | No chain interaction |
 | Mocked or simulated | **None** | There are no fixtures in the product path. Archive scores are stored locally, by design. |
@@ -174,7 +178,7 @@ pnpm deck --date 2026-12-08  # generate a real deck from the CLI
 - Trader content is untrusted: it is rendered as text, never as HTML (`dangerouslySetInnerHTML` is not used anywhere).
 - Route inputs are validated: a real calendar date, not in the future, and a card id that must belong to the rebuilt deck.
 - A soft per-instance token bucket rate-limits the API routes; security headers (nosniff, referrer policy, frame deny, CSP in production) are set in `next.config.ts`.
-- No accounts, no PII, no analytics: player state stays in `localStorage`.
+- No accounts, no PII, no analytics: player state stays in `localStorage`. The optional Supabase layer stores only anonymous aggregates (follow/fade counts per card, scores per day) with row-level security and no grants to public roles; its service key is server-only.
 - Known limitation: the rate limiter is in-memory per serverless instance, so it dampens bursts rather than enforcing a global limit; the Centaur key quota is the hard limit.
 - Failure states: an upstream error shows "The tape is jammed." with a retry; an empty date shows "No case file for this date."; a bad date is a 404.
 
