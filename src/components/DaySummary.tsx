@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ShareGrid } from "@/components/ShareGrid";
-import type { Deck } from "@/lib/game/contracts";
+import type { DayStats, Deck } from "@/lib/game/contracts";
 import { DAILY_MAX, scoreBand } from "@/lib/game/scoring";
 import { blindScores, comparisonLine } from "@/lib/game/summary";
 import { shareText } from "@/lib/game/share";
@@ -14,12 +14,14 @@ export function DaySummary({
   streak,
   url,
   challengeScore,
+  dayStats,
 }: {
   deck: Deck;
   day: DayPlay;
   streak: number;
   url: string;
   challengeScore?: number;
+  dayStats?: DayStats | null;
 }) {
   const outcomes = deck.cards
     .map((card) => day.outcomes[card.id])
@@ -93,6 +95,11 @@ export function DaySummary({
         </div>
       </dl>
       <p className="mt-2 text-sm text-ink-2">{comparisonLine(day.total, blind.follow, blind.fade)}</p>
+      {dayStats && dayStats.players > 0 ? (
+        <p className="micro mt-2 text-ink-3">
+          You beat {Math.round(dayStats.betterPct)}% of {dayStats.players} players today · median {dayStats.median}
+        </p>
+      ) : null}
       {challengeScore != null ? (
         <p className="mt-2 border-l-2 border-stamp pl-3 text-sm text-ink">
           {day.total > challengeScore

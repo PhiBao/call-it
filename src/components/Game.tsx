@@ -12,12 +12,15 @@ import { RevealBody } from "@/components/Reveal";
 import { Stamp } from "@/components/Stamp";
 import { Wordmark } from "@/components/Wordmark";
 import type {
+  CardAggregate,
   Choice as ChoiceValue,
   Confidence as ConfidenceValue,
+  DayStats,
   Deck,
   Reveal as RevealData,
 } from "@/lib/game/contracts";
 import { pointsFor, probabilityFor } from "@/lib/game/scoring";
+import { hasScored, hasTallied, markScored, markTallied } from "@/lib/game/social";
 import {
   emptyDay,
   loadPlayer,
@@ -56,6 +59,8 @@ export function Game({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [origin, setOrigin] = useState("");
+  const [room, setRoom] = useState<CardAggregate | null>(null);
+  const [dayStats, setDayStats] = useState<DayStats | null>(null);
 
   useEffect(() => {
     setOrigin(window.location.origin);
@@ -84,6 +89,37 @@ export function Game({
   const finished = index >= deck.cards.length;
   const probability = choice && confidence ? probabilityFor(choice, confidence) : null;
 
+  const loadRoom = useCallback(
+    async (cardId: string) => {
+      try {
+        const res = await fetch(`/api/social/card?date=${date}&cardId=${cardId}`);
+        if (res.ok) setRoom((await res.json()) as CardAggregate);
+      } catch {
+        // the room stat is optional
+      }
+    },
+    [date],
+  );
+
+  const recordCardSocial = useCallback(
+    async (cardId: string, picked: ChoiceValue) => {
+      if (!hasTallied(cardId)) {
+        markTallied(cardId);
+        try {
+          await fetch("/api/social/card", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ date, cardId, choice: picked }),
+          });
+        } catch {
+          // optional
+        }
+      }
+      await loadRoom(cardId);
+    },
+    [date, loadRoom],
+  );
+
   const commit = useCallback(async () => {
     if (!card || !choice || !confidence) return;
     setPending(true);
@@ -104,6 +140,7 @@ export function Game({
       };
       setDay(updated);
       setReveal(data);
+      void recordCardSocial(card.id, choice);
       const base = player ?? loadPlayer();
       if (!replay || !base.days[date]) {
         const nextPlayer = upsertDay(base, updated, todayIso());
@@ -115,10 +152,11 @@ export function Game({
     } finally {
       setPending(false);
     }
-  }, [card, choice, confidence, date, day, index, player, deck.cards.length]);
+  }, [card, choice, confidence, date, day, index, player, deck.cards.length, recordCardSocial]);
 
   const advance = () => {
     setReveal(null);
+    setRoom(null);
     setChoice(null);
     setConfidence(null);
     setError(null);
@@ -141,6 +179,23 @@ export function Game({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+
+  useEffect(() => {
+    if (!finished || hasScored(date)) return;
+    markScored(date);
+    void (async () => {
+      try {
+        const res = await fetch("/api/social/score", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ date, score: day.total }),
+        });
+        if (res.ok) setDayStats((await res.json()) as DayStats);
+      } catch {
+        // optional
+      }
+    })();
+  }, [finished, date, day.total]);
 
   if (deck.cards.length === 0) {
     return (
@@ -182,7 +237,14 @@ export function Game({
       {!finished && !reveal ? <Onboarding /> : null}
 
       {finished ? (
-        <DaySummary deck={deck} day={day} streak={player?.streak ?? 0} url={origin} challengeScore={challengeScore} />
+        <DaySummary
+          deck={deck}
+          day={day}
+          streak={player?.streak ?? 0}
+          url={origin}
+          challengeScore={challengeScore}
+          dayStats={dayStats}
+        />
       ) : card ? (
         <Card
           card={card}
@@ -206,6 +268,7 @@ export function Game({
               probability={probabilityFor(choice, confidence)}
               points={pointsFor(probabilityFor(choice, confidence), reveal.position.perf.d7 > 0)}
               onNext={advance}
+              room={room}
             />
           ) : (
             <div className="flex flex-col gap-4">

@@ -46,3 +46,6 @@ export type Reveal = {
 
 export type Choice = "follow" | "fade";
 export type Confidence = 1 | 2 | 3;
+
+export type CardAggregate = { follow: number; fade: number; total: number };
+export type DayStats = { players: number; median: number; betterPct: number };

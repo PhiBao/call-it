@@ -1,4 +1,4 @@
-import type { Choice, Confidence, Reveal as RevealData } from "@/lib/game/contracts";
+import type { CardAggregate, Choice, Confidence, Reveal as RevealData } from "@/lib/game/contracts";
 import { Lifecycle } from "@/components/Lifecycle";
 import { RecordRow } from "@/components/RecordRow";
 
@@ -24,6 +24,7 @@ export function RevealBody({
   probability,
   points,
   onNext,
+  room,
 }: {
   reveal: RevealData;
   assetSymbol: string;
@@ -32,6 +33,7 @@ export function RevealBody({
   probability: number;
   points: number;
   onNext: () => void;
+  room?: CardAggregate | null;
 }) {
   const outcome = reveal.position.perf.d7 > 0;
   const brier = (probability - (outcome ? 1 : 0)) ** 2;
@@ -44,6 +46,13 @@ export function RevealBody({
       <p className="text-sm text-ink-2">{read}</p>
 
       <RecordRow record={reveal.record} assetSymbol={assetSymbol} />
+
+      {room && room.total >= 5 ? (
+        <p className="micro text-ink-3">
+          The room: {Math.round((100 * room.follow) / room.total)}% followed ·{" "}
+          {Math.round((100 * room.fade) / room.total)}% faded
+        </p>
+      ) : null}
 
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs text-ink-2">
         <span>1D {signed(reveal.position.perf.d1)}</span>
