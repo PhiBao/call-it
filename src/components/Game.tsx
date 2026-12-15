@@ -6,6 +6,7 @@ import { Card } from "@/components/Card";
 import { Choice } from "@/components/Choice";
 import { Confidence } from "@/components/Confidence";
 import { DaySummary } from "@/components/DaySummary";
+import { Onboarding } from "@/components/Onboarding";
 import { ProgressRail } from "@/components/ProgressRail";
 import { RevealBody } from "@/components/Reveal";
 import { Stamp } from "@/components/Stamp";
@@ -33,7 +34,17 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-export function Game({ deck, date, replay = false }: { deck: Deck; date: string; replay?: boolean }) {
+export function Game({
+  deck,
+  date,
+  replay = false,
+  asOf,
+}: {
+  deck: Deck;
+  date: string;
+  replay?: boolean;
+  asOf?: string;
+}) {
   const [player, setPlayer] = useState<PlayerState | null>(null);
   const [day, setDay] = useState<DayPlay>(() => emptyDay(date));
   const [index, setIndex] = useState(0);
@@ -166,6 +177,8 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
 
       <ProgressRail total={deck.cards.length} current={finished ? deck.cards.length - 1 : index} played={played} />
 
+      {!finished && !reveal ? <Onboarding /> : null}
+
       {finished ? (
         <DaySummary deck={deck} day={day} streak={player?.streak ?? 0} url={origin} />
       ) : card ? (
@@ -217,7 +230,8 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
 
       <footer className="micro flex items-center justify-between text-ink-3">
         <span>
-          Data: Centaur ·{" "}
+          Data: Centaur
+          {asOf ? ` · read ${new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(new Date(asOf))} UTC` : ""} ·{" "}
           <Link href="/about" className="underline decoration-rule-2 underline-offset-4 hover:text-ink">
             About
           </Link>

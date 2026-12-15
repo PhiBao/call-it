@@ -11,7 +11,7 @@ export default async function PlayPage({ params }: { params: Promise<{ date: str
   const deck = await buildDeck(date, pool);
   return (
     <main className="mx-auto min-h-dvh w-full max-w-[600px] px-4 pb-16 pt-6 sm:px-6">
-      <Game deck={deck} date={date} replay />
+      <Game deck={deck} date={date} replay asOf={new Date().toISOString()} />
     </main>
   );
 }
