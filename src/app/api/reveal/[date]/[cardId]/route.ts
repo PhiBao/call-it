@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { CentaurApiError } from "@/lib/centaur/client";
 import { buildReveal } from "@/lib/centaur/reveal";
+import { getPool } from "@/lib/centaur/pool";
 import { cardIdSchema, dateSchema, isPlayableDate } from "@/lib/validation";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
@@ -30,7 +31,8 @@ export async function GET(
   }
 
   try {
-    const reveal = await buildReveal(date, cardId);
+    const pool = await getPool(date);
+    const reveal = await buildReveal(date, cardId, pool);
     if (!reveal) {
       return NextResponse.json({ error: { code: "CARD_NOT_FOUND", message: "unknown card" } }, { status: 404 });
     }

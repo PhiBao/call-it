@@ -103,8 +103,8 @@ export function buildDeckFromPool(date: string, pool: Candidate[]): Deck {
   return { date, cards: selected.map((candidate, index) => toDeckCard(date, index, candidate)) };
 }
 
-/** Server-only: fetch live candidates and build the day's deck. */
-export async function buildDeck(date: string): Promise<Deck> {
-  const pool = await fetchCandidatePool(date);
-  return buildDeckFromPool(date, pool);
+/** Server-only: build the day's deck, from a shared pool when one is given. */
+export async function buildDeck(date: string, pool?: Candidate[]): Promise<Deck> {
+  const candidates = pool ?? (await fetchCandidatePool(date));
+  return buildDeckFromPool(date, candidates);
 }

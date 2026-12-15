@@ -1,5 +1,5 @@
 import { centaur, CentaurApiError } from "@/lib/centaur/client";
-import { fetchCandidatePool } from "@/lib/centaur/candidates";
+import { fetchCandidatePool, type Candidate } from "@/lib/centaur/candidates";
 import { cardIdFor, selectCandidates } from "@/lib/centaur/deck";
 import type { Paginated, TradeEvent, TraderStats } from "@/lib/centaur/types";
 import type { Reveal } from "@/lib/game/contracts";
@@ -17,9 +17,9 @@ async function safely<T>(job: Promise<T>, fallback: T): Promise<T> {
  * Rebuilds the deterministic deck for the date, finds the card, and returns the
  * declassified data. Identity never leaves this function before the player commits.
  */
-export async function buildReveal(date: string, cardId: string): Promise<Reveal | null> {
-  const pool = await fetchCandidatePool(date);
-  const selected = selectCandidates(date, pool);
+export async function buildReveal(date: string, cardId: string, pool?: Candidate[]): Promise<Reveal | null> {
+  const candidates = pool ?? (await fetchCandidatePool(date));
+  const selected = selectCandidates(date, candidates);
   const index = selected.findIndex((candidate, i) => cardIdFor(date, i, candidate.eventId) === cardId);
   if (index < 0) return null;
   const card = selected[index];

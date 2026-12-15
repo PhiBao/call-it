@@ -21,7 +21,12 @@ export function DaySummary({
   const outcomes = deck.cards
     .map((card) => day.outcomes[card.id])
     .filter((outcome): outcome is { profitable: boolean; points: number } => Boolean(outcome));
-  const correct = outcomes.filter((o) => o.points > 50).length;
+  const correct = deck.cards.filter((card) => {
+    const outcome = day.outcomes[card.id];
+    const choice = day.choices[card.id];
+    if (!outcome || !choice) return false;
+    return (choice.choice === "follow" && outcome.profitable) || (choice.choice === "fade" && !outcome.profitable);
+  }).length;
   const text = shareText({
     date: deck.date,
     outcomes,
@@ -35,7 +40,10 @@ export function DaySummary({
       <p className="micro text-center text-ink-3">Day complete</p>
       <p className="mt-2 text-center font-display text-6xl font-semibold tracking-tight">
         {day.total}
-        <span className="numeric ml-1 align-middle text-sm font-normal text-ink-3">/ {DAILY_MAX}</span>
+        <span className="numeric ml-1 align-middle text-sm font-normal text-ink-3">
+          {" / "}
+          {DAILY_MAX}
+        </span>
       </p>
       <p className="mt-1 text-center font-display text-xl italic text-ink-2">{scoreBand(day.total)}</p>
 
@@ -52,7 +60,7 @@ export function DaySummary({
         </div>
         <div className="py-2 pl-3">
           <dt className="micro text-ink-3">Streak</dt>
-          <dd className="numeric mt-0.5 text-lg">{streak} days</dd>
+          <dd className="numeric mt-0.5 text-lg">{streak} {streak === 1 ? "day" : "days"}</dd>
         </div>
       </dl>
 

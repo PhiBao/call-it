@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildDeck } from "@/lib/centaur/deck";
+import { getPool } from "@/lib/centaur/pool";
 import { CentaurApiError } from "@/lib/centaur/client";
 import { dateSchema, isPlayableDate } from "@/lib/validation";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
@@ -21,7 +22,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ date
   }
 
   try {
-    const deck = await buildDeck(date);
+    const pool = await getPool(date);
+    const deck = await buildDeck(date, pool);
     return NextResponse.json(deck, {
       headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },
     });

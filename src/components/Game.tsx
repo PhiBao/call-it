@@ -57,7 +57,13 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
     }
     if (existing) {
       setDay(existing);
-      setIndex(existing.done ? deck.cards.length : Object.keys(existing.outcomes).length);
+      if (existing.done) {
+        setIndex(deck.cards.length);
+      } else {
+        const played = new Set(Object.keys(existing.outcomes));
+        const next = deck.cards.findIndex((card) => !played.has(card.id));
+        setIndex(next === -1 ? deck.cards.length : next);
+      }
     }
   }, [date, deck.cards.length, replay]);
 
@@ -71,6 +77,10 @@ export function Game({ deck, date, replay = false }: { deck: Deck; date: string;
     setError(null);
     try {
       const res = await fetch(`/api/reveal/${date}/${card.id}`);
+      if (res.status === 404) {
+        setError("This case file moved. Reload to get today's deck.");
+        return;
+      }
       if (!res.ok) throw new Error(`reveal ${res.status}`);
       const data = (await res.json()) as RevealData;
       const profitable = data.position.perf.d7 > 0;
