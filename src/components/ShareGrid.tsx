@@ -35,6 +35,7 @@ export function ShareGrid({ outcomes, text }: { outcomes: { profitable: boolean 
       </div>
       <button
         type="button"
+        data-action="copy"
         onClick={copy}
         className="h-11 w-full max-w-[280px] border border-ink bg-ink text-xs font-medium uppercase tracking-[0.1em] text-paper transition-colors hover:bg-ink-2"
       >

@@ -23,6 +23,7 @@ export function Confidence({
             <button
               key={level.value}
               type="button"
+              data-action={`conf-${level.value}`}
               aria-pressed={selected}
               onClick={() => onChange(level.value)}
               className={`h-9 border-r border-rule-2 text-xs uppercase tracking-[0.08em] transition-colors last:border-r-0 ${

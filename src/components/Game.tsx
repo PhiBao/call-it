@@ -281,6 +281,7 @@ export function Game({
               </p>
               <button
                 type="button"
+                data-action="lock"
                 disabled={!choice || !confidence || pending}
                 onClick={() => void commit()}
                 className="h-11 w-full border border-ink bg-card text-xs font-medium uppercase tracking-[0.1em] text-ink transition-colors hover:bg-paper-deep disabled:cursor-not-allowed disabled:opacity-40"

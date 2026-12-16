@@ -115,6 +115,7 @@ export function RevealBody({
 
       <button
         type="button"
+        data-action="next"
         onClick={onNext}
         className="h-12 w-full border border-ink bg-ink text-sm font-medium uppercase tracking-[0.1em] text-paper transition-colors hover:bg-ink-2"
       >

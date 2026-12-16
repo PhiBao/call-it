@@ -20,6 +20,7 @@ export function Choice({
           <button
             key={option.value}
             type="button"
+            data-action={option.value}
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={`flex h-14 flex-col items-center justify-center border transition-colors ${

@@ -42,6 +42,7 @@ export function Onboarding() {
         </ol>
         <button
           type="button"
+          data-action="onboarding-dismiss"
           onClick={dismiss}
           className="micro shrink-0 text-ink-3 underline decoration-rule-2 underline-offset-4 hover:text-ink"
         >
